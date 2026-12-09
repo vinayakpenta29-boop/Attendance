@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="crimson_primary">#BE123C</color>
+    <color name="crimson_dark">#980F30</color>
+    <color name="crimson_soft">#FFF1F2</color>
+    <color name="gold_accent">#B45309</color>
+    <color name="gold_light">#FDE68A</color>
+    <color name="surface_bg">#F8FAFC</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#475569</color>
+    <color name="royal_purple">#7C2AE8</color>
+</resources>
