@@ -152,28 +152,28 @@
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chipThemePurple"
-                                style="@style/Widget.Material3.Chip.Choice"
+                                style="@style/Widget.Material3.Chip.Filter"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Royal Purple &amp; Gold" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chipThemeCrimson"
-                                style="@style/Widget.Material3.Chip.Choice"
+                                style="@style/Widget.Material3.Chip.Filter"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Maratha Crimson &amp; Gold" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chipThemeEmerald"
-                                style="@style/Widget.Material3.Chip.Choice"
+                                style="@style/Widget.Material3.Chip.Filter"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Emerald &amp; Ivory" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chipThemePeacock"
-                                style="@style/Widget.Material3.Chip.Choice"
+                                style="@style/Widget.Material3.Chip.Filter"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Peacock Teal" />
