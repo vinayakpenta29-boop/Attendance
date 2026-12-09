@@ -13,6 +13,34 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary = true
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            val keystorePath = System.getenv("KEYSTORE_FILE")
+                ?: System.getenv("SIGNING_STORE_FILE")
+                ?: "release.keystore"
+            val keystoreFile = rootProject.file(keystorePath).let {
+                if (it.exists()) it else file(keystorePath)
+            }
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                    ?: System.getenv("SIGNING_STORE_PASSWORD")
+                    ?: ""
+                keyAlias = System.getenv("KEY_ALIAS")
+                    ?: System.getenv("SIGNING_KEY_ALIAS")
+                    ?: ""
+                keyPassword = System.getenv("KEY_PASSWORD")
+                    ?: System.getenv("SIGNING_KEY_PASSWORD")
+                    ?: ""
+            }
+        }
     }
 
     buildTypes {
@@ -22,11 +50,15 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            val releaseSigning = signingConfigs.findByName("release")
+            if (releaseSigning?.storeFile != null && releaseSigning.storeFile!!.exists()) {
+                signingConfig = releaseSigning
+            }
         }
-    }
-
-    buildFeatures {
-        viewBinding = true
+        debug {
+            isDebuggable = true
+            applicationIdSuffix = ".debug"
+        }
     }
 
     compileOptions {
@@ -37,13 +69,23 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    buildFeatures {
+        viewBinding = true
+    }
+
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.appcompat:appcompat:1.7.0")
-    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("androidx.cardview:cardview:1.0.0")
-    implementation("androidx.activity:activity-ktx:1.9.1")
+    implementation("androidx.activity:activity-ktx:1.8.2")
 }
