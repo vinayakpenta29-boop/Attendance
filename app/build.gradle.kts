@@ -20,29 +20,6 @@ android {
         }
     }
 
-    signingConfigs {
-        create("release") {
-            val keystorePath = System.getenv("KEYSTORE_FILE")
-                ?: System.getenv("SIGNING_STORE_FILE")
-                ?: "release.keystore"
-            val keystoreFile = rootProject.file(keystorePath).let {
-                if (it.exists()) it else file(keystorePath)
-            }
-            if (keystoreFile.exists()) {
-                storeFile = keystoreFile
-                storePassword = System.getenv("KEYSTORE_PASSWORD")
-                    ?: System.getenv("SIGNING_STORE_PASSWORD")
-                    ?: ""
-                keyAlias = System.getenv("KEY_ALIAS")
-                    ?: System.getenv("SIGNING_KEY_ALIAS")
-                    ?: ""
-                keyPassword = System.getenv("KEY_PASSWORD")
-                    ?: System.getenv("SIGNING_KEY_PASSWORD")
-                    ?: ""
-            }
-        }
-    }
-
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -50,10 +27,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            val releaseSigning = signingConfigs.findByName("release")
-            if (releaseSigning?.storeFile != null && releaseSigning.storeFile!!.exists()) {
-                signingConfig = releaseSigning
-            }
         }
         debug {
             isDebuggable = true
